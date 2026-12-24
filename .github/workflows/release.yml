@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and verify deterministic output
+        run: |
+          npm run build
+          git diff --exit-code -- main.js
+
+      - name: Verify manifest, package, and tag versions match
+        run: |
+          node -e '
+            const fs = require("fs");
+            const tag = process.env.GITHUB_REF_NAME;
+            const m = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const v = JSON.parse(fs.readFileSync("versions.json", "utf8"));
+            if (m.version !== tag || p.version !== tag || !v[tag]) {
+              console.error("Version mismatch:", { tag, manifest: m.version, pkg: p.version, hasVersionsEntry: Boolean(v[tag]) });
+              process.exit(1);
+            }
+            console.log("Version check passed:", tag);
+          '
+
+      - name: Run regression tests
+        run: |
+          node -e '
+            const fs = require("fs");
+            const os = require("os");
+            const path = require("path");
+            const { execFileSync } = require("child_process");
+            const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pp-test-"));
+            fs.mkdirSync(path.join(tmp, "node_modules", "obsidian"), { recursive: true });
+            fs.copyFileSync("test/obsidian-stub/obsidian-index.js", path.join(tmp, "node_modules", "obsidian", "index.js"));
+            fs.copyFileSync("main.js", path.join(tmp, "main.js"));
+            fs.copyFileSync("test/test.js", path.join(tmp, "test.js"));
+            execFileSync(process.execPath, ["test.js"], { cwd: tmp, stdio: "inherit" });
+            fs.rmSync(tmp, { recursive: true, force: true });
+          '
+
+      - name: Generate artifact attestations
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+
+      - name: Create Draft GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: |
+            main.js
+            manifest.json
+            styles.css
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

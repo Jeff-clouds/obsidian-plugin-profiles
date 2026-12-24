@@ -2604,12 +2604,12 @@ class UntrackedTriageModal extends Modal {
     items.forEach((entry) => {
       const row = list.createDiv({ cls: "pp-triage-row" });
       const info = row.createDiv({ cls: "pp-triage-info" });
-      const title = info.createDiv({ cls: "pp-plugin-title-row" });
-      title.createSpan({
+      const titleRow = info.createDiv({ cls: "pp-plugin-title-row" });
+      titleRow.createSpan({
         cls: "pp-live-dot " + (nowOn.has(entry.id) ? "is-on" : "is-off"),
       });
-      title.createSpan({ text: p.displayName(entry.id), cls: "pp-item-name" });
-      title.createSpan({ text: entry.id, cls: "pp-item-id" });
+      titleRow.createSpan({ text: p.displayName(entry.id), cls: "pp-item-name" });
+      titleRow.createSpan({ text: entry.id, cls: "pp-item-id" });
 
       const missingNames = entry.missingIn
         .map((pid) => (p.getProfile(pid) ? p.getProfile(pid).name : pid))
