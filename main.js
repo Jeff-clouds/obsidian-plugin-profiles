@@ -1274,10 +1274,10 @@ class SwitcherModal extends Modal {
   }
 
   onOpen() {
-    const { contentEl } = this;
+    const { contentEl, modalEl } = this;
+    if (modalEl) modalEl.addClass("pp-modal-shell", "pp-modal-shell-wide");
     contentEl.empty();
     contentEl.addClass("pp-modal");
-    contentEl.addClass("pp-modal-wide");
 
     const p = this.plugin;
     const total = p.installedIds().length;
@@ -1904,7 +1904,8 @@ class ProfileEditorModal extends Modal {
   }
 
   onOpen() {
-    const { contentEl } = this;
+    const { contentEl, modalEl } = this;
+    if (modalEl) modalEl.addClass("pp-modal-shell", "pp-modal-shell-editor");
     contentEl.empty();
     contentEl.addClass("pp-modal");
     contentEl.addClass("pp-modal-editor");
@@ -2271,7 +2272,8 @@ class DetailsModal extends Modal {
   }
 
   onOpen() {
-    const { contentEl } = this;
+    const { contentEl, modalEl } = this;
+    if (modalEl) modalEl.addClass("pp-modal-shell");
     contentEl.empty();
     contentEl.addClass("pp-modal");
 
@@ -2395,7 +2397,8 @@ class CaptureConfirmModal extends Modal {
   }
 
   onOpen() {
-    const { contentEl } = this;
+    const { contentEl, modalEl } = this;
+    if (modalEl) modalEl.addClass("pp-modal-shell");
     contentEl.empty();
     contentEl.addClass("pp-modal");
 
@@ -2473,7 +2476,8 @@ class CreateProfileModal extends Modal {
   }
 
   onOpen() {
-    const { contentEl } = this;
+    const { contentEl, modalEl } = this;
+    if (modalEl) modalEl.addClass("pp-modal-shell");
     contentEl.empty();
     contentEl.addClass("pp-modal");
     contentEl.createEl("h2", { text: "新建插件档案" });
@@ -2577,7 +2581,8 @@ class UntrackedTriageModal extends Modal {
   }
 
   onOpen() {
-    const { contentEl } = this;
+    const { contentEl, modalEl } = this;
+    if (modalEl) modalEl.addClass("pp-modal-shell");
     contentEl.empty();
     contentEl.addClass("pp-modal");
 
@@ -2675,7 +2680,8 @@ class JsonTransferModal extends Modal {
   }
 
   onOpen() {
-    const { contentEl } = this;
+    const { contentEl, modalEl } = this;
+    if (modalEl) modalEl.addClass("pp-modal-shell");
     contentEl.empty();
     contentEl.addClass("pp-modal");
 
@@ -2750,7 +2756,8 @@ class ConfirmModal extends Modal {
   }
 
   onOpen() {
-    const { contentEl } = this;
+    const { contentEl, modalEl } = this;
+    if (modalEl) modalEl.addClass("pp-modal-shell");
     contentEl.empty();
     contentEl.addClass("pp-modal");
     contentEl.createEl("h2", { text: this.opts.title || "确认操作" });

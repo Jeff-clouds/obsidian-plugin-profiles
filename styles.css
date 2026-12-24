@@ -1,15 +1,30 @@
 /* 插件档案 Plugin Profiles v2.0 —— 全部使用 Obsidian 主题变量，自动适配明暗主题 */
 
+.modal.pp-modal-shell {
+  width: min(600px, 92vw);
+  max-width: 92vw;
+}
+
+.modal.pp-modal-shell-wide {
+  width: min(680px, 92vw);
+  max-width: 92vw;
+}
+
+.modal.pp-modal-shell-editor {
+  width: min(740px, 94vw);
+  max-width: 94vw;
+}
+
 .pp-modal {
-  min-width: min(580px, 88vw);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
-.pp-modal-wide {
-  min-width: min(680px, 90vw);
-}
-
-.pp-modal-editor {
-  min-width: min(740px, 92vw);
+.pp-modal * {
+  box-sizing: border-box;
 }
 
 /* 顶部标题与指标 */
